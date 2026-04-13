@@ -1,0 +1,87 @@
+<wxs src="../../utils/helper.wxs" module="h" />
+<view class="container">
+  <!-- 聊天室头部 -->
+  <view class="chat-header">
+    <view class="header-info">
+      <text class="header-title">{{chatroom.name || '聊天室'}}</text>
+      <text class="header-desc">{{chatroom.description || ''}}</text>
+    </view>
+    <view class="header-meta">
+      <view class="meta-chip">在线 {{onlineCount}}</view>
+      <view class="meta-chip">成员 {{memberCount}}</view>
+    </view>
+    <view class="header-actions">
+      <view class="action-icon" bindtap="toggleMembers">👥</view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y scroll-into-view="{{scrollToView}}"
+    scroll-with-animation enhanced show-scrollbar="{{false}}">
+    <view class="messages-wrapper">
+      <block wx:for="{{messages}}" wx:key="id">
+        <!-- 系统消息 -->
+        <view wx:if="{{item.messageType === 1}}" class="system-message">
+          <text class="system-content">📢 {{item.content}}</text>
+        </view>
+        <!-- 普通消息 -->
+        <view wx:else class="message-wrapper {{item.senderId == userId ? 'is-self' : ''}} {{item.status === 0 ? 'retracted' : ''}}"
+          id="msg-{{item.id}}">
+          <view class="message-avatar">{{h.first(item.senderName)}}</view>
+          <view class="message-body">
+            <view class="message-header">
+              <text class="sender-name">{{item.senderName}}</text>
+              <text class="message-time">{{item.timeStr || ''}}</text>
+            </view>
+            <view wx:if="{{item.status === 0}}" class="message-bubble retracted">
+              <text class="retracted-text">消息已撤回</text>
+            </view>
+            <view wx:else class="message-bubble" bindlongpress="onLongPress" data-msg="{{item}}">
+              <text>{{item.content}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view id="bottom-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <input class="message-input" type="text" placeholder="输入消息..."
+      value="{{inputMessage}}" bindinput="onInputChange"
+      confirm-type="send" bindconfirm="sendMessage"
+      adjust-position="{{true}}" />
+    <button class="send-btn" bindtap="sendMessage" disabled="{{sending}}">
+      发送
+    </button>
+  </view>
+
+  <!-- 成员面板 -->
+  <view wx:if="{{showMembers}}" class="members-mask" bindtap="toggleMembers">
+    <view class="members-panel" catchtap="">
+      <view class="members-title">
+        <text>聊天室成员</text>
+        <text class="members-count">共 {{members.length}} 人</text>
+      </view>
+      <scroll-view class="members-scroll" scroll-y>
+        <view wx:for="{{members}}" wx:key="userId" class="member-item">
+          <view class="member-avatar {{item.online ? 'online' : ''}}">
+            {{h.initial(item.nickname, item.username)}}
+            <view class="status-dot {{item.online ? 'online' : 'offline'}}"></view>
+          </view>
+          <view class="member-info">
+            <view class="member-name-row">
+              <text class="member-name">{{item.nickname || item.username}}</text>
+              <text wx:if="{{item.role === 2}}" class="role-tag owner">群主</text>
+              <text wx:elif="{{item.role === 1}}" class="role-tag admin">管理员</text>
+            </view>
+            <text class="member-status {{item.online ? 'online' : 'offline'}}">
+              {{item.online ? '在线' : '离线'}}
+            </text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

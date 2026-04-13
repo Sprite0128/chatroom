@@ -1,0 +1,71 @@
+<wxs src="../../utils/helper.wxs" module="h" />
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="ai-avatar-icon">🤖</view>
+    <view class="header-text">
+      <text class="header-title">智能助手</text>
+      <view class="ai-status">
+        <view class="status-dot"></view>
+        <text class="status-text">在线</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view class="message-list" scroll-y scroll-into-view="{{scrollToView}}"
+    scroll-with-animation enhanced show-scrollbar="{{false}}">
+    <view class="messages-wrapper">
+      <!-- 欢迎 -->
+      <view wx:if="{{messages.length === 0}}" class="welcome">
+        <view class="welcome-icon">🤖</view>
+        <text class="welcome-title">您好，我是智能助手</text>
+        <text class="welcome-desc">我可以帮您查询数据库信息、天气情况，也可以回答各种问题</text>
+        <view class="quick-section">
+          <text class="quick-label">试试问我：</text>
+          <view class="quick-btns">
+            <view class="quick-btn" bindtap="quickAsk" data-q="查询用户列表">查询用户列表</view>
+            <view class="quick-btn" bindtap="quickAsk" data-q="杭州天气怎么样？">杭州天气</view>
+            <view class="quick-btn" bindtap="quickAsk" data-q="查看聊天室信息">聊天室信息</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 消息 -->
+      <view wx:for="{{messages}}" wx:key="index" class="message {{item.role}}" id="msg-{{index}}">
+        <view class="message-avatar">
+          <text wx:if="{{item.role === 'user'}}">{{h.first(username)}}</text>
+          <text wx:else>🤖</text>
+        </view>
+        <view class="message-content">
+          <view class="message-bubble">{{item.content}}</view>
+          <text class="message-time">{{item.time || ''}}</text>
+        </view>
+      </view>
+
+      <!-- 输入中 -->
+      <view wx:if="{{sending}}" class="message assistant">
+        <view class="message-avatar">🤖</view>
+        <view class="message-content">
+          <view class="message-bubble typing">
+            <text class="dot"></text>
+            <text class="dot"></text>
+            <text class="dot"></text>
+          </view>
+        </view>
+      </view>
+      <view id="bottom-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入 -->
+  <view class="input-area">
+    <input class="message-input" type="text" placeholder="输入您的问题..."
+      value="{{inputMessage}}" bindinput="onInputChange"
+      confirm-type="send" bindconfirm="sendMessage"
+      disabled="{{sending}}" />
+    <button class="send-btn" bindtap="sendMessage" disabled="{{sending}}">
+      <text>➤</text>
+    </button>
+  </view>
+</view>

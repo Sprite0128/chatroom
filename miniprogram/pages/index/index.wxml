@@ -1,0 +1,77 @@
+<wxs src="../../utils/helper.wxs" module="h" />
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-profile">
+    <view class="avatar-wrapper">
+      <view class="avatar-ring"></view>
+      <view class="avatar">{{h.first(username)}}</view>
+    </view>
+    <view class="user-details">
+      <text class="username">{{username}}</text>
+      <text class="role-badge {{isAdmin ? 'admin' : 'user'}}">
+        {{isAdmin ? '👑 管理员' : '用户'}}
+      </text>
+    </view>
+    <view class="user-actions">
+      <view class="action-icon" bindtap="goToGames">🎮</view>
+      <view wx:if="{{isAdmin}}" class="action-icon" bindtap="goToUserManagement">⚙️</view>
+      <view class="action-icon logout" bindtap="handleLogout">🚪</view>
+    </view>
+  </view>
+
+  <!-- 聊天室区块 -->
+  <view class="section-header">
+    <text class="section-title">聊天室列表</text>
+    <view wx:if="{{isAdmin}}" class="create-btn" bindtap="showCreate">＋</view>
+  </view>
+
+  <!-- 聊天室列表 -->
+  <view class="chatroom-list">
+    <view
+      class="chatroom-card {{currentId === item.id ? 'active' : ''}} {{joinedChatrooms.indexOf(item.id) > -1 ? 'joined' : ''}}"
+      wx:for="{{chatrooms}}" wx:key="id"
+      bindtap="goToChatroom" data-id="{{item.id}}"
+      style="animation-delay: {{index * 0.05}}s;"
+    >
+      <view class="card-icon">💬</view>
+      <view class="card-info">
+        <view class="card-header">
+          <text class="card-name">{{item.name}}</text>
+          <text wx:if="{{joinedChatrooms.indexOf(item.id) > -1}}" class="joined-tag">已加入</text>
+        </view>
+        <text class="card-desc">{{item.description || '暂无描述'}}</text>
+      </view>
+      <view class="card-action" catchtap="toggleJoin" data-id="{{item.id}}">
+        <text wx:if="{{joinedChatrooms.indexOf(item.id) === -1}}" class="join-btn">+</text>
+        <text wx:else class="leave-btn">×</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{chatrooms.length === 0}}" class="empty-state">
+    <text class="empty-icon">💬</text>
+    <text class="empty-text">暂无聊天室</text>
+    <text class="empty-hint">等待管理员创建聊天室</text>
+  </view>
+
+  <!-- 创建聊天室弹窗 -->
+  <view wx:if="{{showCreateDialog}}" class="dialog-mask" bindtap="hideCreate">
+    <view class="dialog-card" catchtap="">
+      <view class="dialog-title">创建聊天室</view>
+      <view class="dialog-form">
+        <view class="form-item">
+          <text class="form-label">聊天室名称</text>
+          <input class="form-input" placeholder="请输入名称" value="{{newRoom.name}}" bindinput="onRoomNameInput" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">描述</text>
+          <textarea class="form-textarea" placeholder="请输入描述" value="{{newRoom.description}}" bindinput="onRoomDescInput" />
+        </view>
+      </view>
+      <view class="dialog-footer">
+        <button class="dialog-btn cancel" bindtap="hideCreate">取消</button>
+        <button class="dialog-btn confirm" bindtap="createChatroom">创建</button>
+      </view>
+    </view>
+  </view>
+</view>

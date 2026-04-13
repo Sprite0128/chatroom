@@ -1,0 +1,81 @@
+<view class="register-container">
+  <!-- 粒子背景 -->
+  <view class="particles-bg">
+    <view wx:for="{{30}}" wx:key="index" class="particle"
+      style="width:{{3+index%4}}px;height:{{3+index%4}}px;left:{{index*3.3}}%;animation-delay:{{index*0.6}}s;animation-duration:{{10+index%10}}s;">
+    </view>
+  </view>
+
+  <!-- 光圈背景 -->
+  <view class="gradient-orbs">
+    <view class="orb orb-1"></view>
+    <view class="orb orb-2"></view>
+    <view class="orb orb-3"></view>
+  </view>
+
+  <view class="register-card">
+    <!-- 头部 -->
+    <view class="register-header">
+      <view class="logo-container">
+        <view class="logo-ring"></view>
+        <view class="logo">👤</view>
+      </view>
+      <view class="title">创建账号</view>
+      <view class="subtitle">注册后需要管理员审核</view>
+    </view>
+
+    <!-- 表单 -->
+    <view class="register-form">
+      <view class="input-group {{focusedField === 'username' ? 'focused' : ''}}">
+        <view class="input-icon">👤</view>
+        <input class="custom-input" type="text" placeholder="请输入用户名"
+          value="{{username}}" bindinput="onInput" data-field="username"
+          bindfocus="onFocus" bindblur="onBlur" data-name="username" />
+        <view class="input-line"></view>
+      </view>
+
+      <view class="input-group {{focusedField === 'nickname' ? 'focused' : ''}}">
+        <view class="input-icon">😊</view>
+        <input class="custom-input" type="text" placeholder="请输入昵称（选填）"
+          value="{{nickname}}" bindinput="onInput" data-field="nickname"
+          bindfocus="onFocus" bindblur="onBlur" data-name="nickname" />
+        <view class="input-line"></view>
+      </view>
+
+      <view class="input-group {{focusedField === 'password' ? 'focused' : ''}}">
+        <view class="input-icon">🔒</view>
+        <input class="custom-input" type="{{showPassword ? 'text' : 'password'}}" placeholder="请输入密码"
+          value="{{password}}" bindinput="onInput" data-field="password"
+          bindfocus="onFocus" bindblur="onBlur" data-name="password" />
+        <view class="toggle-password" bindtap="togglePassword" data-field="showPassword">
+          {{showPassword ? '🙈' : '👁️'}}
+        </view>
+        <view class="input-line"></view>
+      </view>
+
+      <view class="input-group {{focusedField === 'confirmPassword' ? 'focused' : ''}}">
+        <view class="input-icon">🔒</view>
+        <input class="custom-input" type="{{showConfirmPassword ? 'text' : 'password'}}" placeholder="请确认密码"
+          value="{{confirmPassword}}" bindinput="onInput" data-field="confirmPassword"
+          bindfocus="onFocus" bindblur="onBlur" data-name="confirmPassword" />
+        <view class="toggle-password" bindtap="togglePassword" data-field="showConfirmPassword">
+          {{showConfirmPassword ? '🙈' : '👁️'}}
+        </view>
+        <view class="input-line"></view>
+      </view>
+
+      <button class="register-button" bindtap="handleRegister" disabled="{{loading}}">
+        <text wx:if="{{!loading}}">注 册</text>
+        <text wx:else>注册中...</text>
+      </button>
+    </view>
+
+    <!-- 底部 -->
+    <view class="register-footer">
+      <view class="divider">
+        <text class="divider-text">已有账号？</text>
+      </view>
+      <view class="login-hint" bindtap="goToLogin">返回登录</view>
+    </view>
+  </view>
+</view>

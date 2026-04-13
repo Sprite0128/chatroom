@@ -1,0 +1,59 @@
+<view class="login-container">
+  <!-- 粒子背景 -->
+  <view class="particles-bg">
+    <view wx:for="{{30}}" wx:key="index" class="particle"
+      style="width:{{3+index%4}}px;height:{{3+index%4}}px;left:{{index*3.3}}%;animation-delay:{{index*0.6}}s;animation-duration:{{10+index%10}}s;">
+    </view>
+  </view>
+
+  <!-- 光圈背景 -->
+  <view class="gradient-orbs">
+    <view class="orb orb-1"></view>
+    <view class="orb orb-2"></view>
+    <view class="orb orb-3"></view>
+  </view>
+
+  <view class="login-card">
+    <view class="login-header">
+      <view class="logo-container">
+        <view class="logo-ring"></view>
+        <view class="logo">💬</view>
+      </view>
+      <view class="title">欢迎回来</view>
+      <view class="subtitle">登录您的账户开始聊天</view>
+    </view>
+
+    <view class="login-form">
+      <view class="input-group {{focusedField === 'username' ? 'focused' : ''}}">
+        <view class="input-icon">👤</view>
+        <input class="custom-input" type="text" placeholder="请输入用户名"
+          value="{{username}}" bindinput="onInput" data-field="username"
+          bindfocus="onFocus" bindblur="onBlur" data-name="username" />
+        <view class="input-line"></view>
+      </view>
+
+      <view class="input-group {{focusedField === 'password' ? 'focused' : ''}}">
+        <view class="input-icon">🔒</view>
+        <input class="custom-input" type="{{showPassword ? 'text' : 'password'}}" placeholder="请输入密码"
+          value="{{password}}" bindinput="onInput" data-field="password"
+          bindfocus="onFocus" bindblur="onBlur" data-name="password" />
+        <view class="toggle-password" bindtap="togglePassword">
+          {{showPassword ? '🙈' : '👁️'}}
+        </view>
+        <view class="input-line"></view>
+      </view>
+
+      <button class="login-button" bindtap="handleLogin" disabled="{{loading}}">
+        <text wx:if="{{!loading}}">登 录</text>
+        <text wx:else>登录中...</text>
+      </button>
+    </view>
+
+    <view class="login-footer">
+      <view class="divider">
+        <text class="divider-text">没有账号？</text>
+      </view>
+      <view class="register-hint" bindtap="goToRegister">立即注册</view>
+    </view>
+  </view>
+</view>

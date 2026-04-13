@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/chatroom/chatroom",
+    "pages/ai/ai",
+    "pages/profile/profile",
+    "pages/games/games",
+    "pages/user-manage/user-manage"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0d0d2b",
+    "navigationBarTitleText": "聊天室",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#00ffff",
+    "backgroundColor": "#0d0d2b",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "聊天室"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "AI助手"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

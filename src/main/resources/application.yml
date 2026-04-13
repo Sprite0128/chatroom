@@ -1,0 +1,109 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: chatroom-backend
+
+  # ES配置（需要先安装ES服务）
+  elasticsearch:
+    host: 127.0.0.1
+    port: 9200
+    scheme: http
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/chatroom?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  ai:
+    openai:
+      api-key: 3b62146a5c9f432297036e53dce60597.ehMojyWJJz2tOfII
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      chat:
+        options:
+          model: glm-4-flash
+          temperature: 0.7
+      embedding:
+        enabled: false
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+        stdio:
+          connections:
+            filesystem:
+              command: npx.cmd
+              args:
+                - "-y"
+                - "@modelcontextprotocol/server-filesystem"
+                - "D:\\学习\\project"
+            database:
+              command: npx.cmd
+              args:
+                - "-y"
+                - "postgres-mysql-mcp-server"
+              env:
+                DB_TYPE: mysql
+                MYSQL_HOST: 127.0.0.1
+                MYSQL_PORT: "3306"
+                MYSQL_DATABASE: chatroom
+                MYSQL_USER: root
+                MYSQL_PASSWORD: root
+            weather:
+              command: npx.cmd
+              args:
+                - "@rehmatalisayany/weather-mcp-server"
+
+zhipu:
+  api-key: 3b62146a5c9f432297036e53dce60597.ehMojyWJJz2tOfII
+  model: glm-4-flash
+
+ai:
+  provider:
+    default: spring-ai
+
+mcp:
+  filesystem:
+    enabled: true
+    command: npx.cmd
+    package: "@modelcontextprotocol/server-filesystem"
+    path: "D:\\学习\\project"
+  database:
+    enabled: true
+    command: npx.cmd
+    package: "@benborla29/mcp-server-mysql"
+    host: 127.0.0.1
+    port: 3306
+    user: root
+    password: root
+    database: chatroom
+  weather:
+    enabled: true
+    command: npx.cmd
+    package: "@rehmatalisayany/weather-mcp-server"
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+jwt:
+  secret: chatroom-secret-key-for-jwt-token-generation-please-change-in-production
+  expiration: 86400000
+
+logging:
+  level:
+    com.chatroom: debug
+    org.springframework.web: info
+    dev.langchain4j.mcp: debug
+  
+  

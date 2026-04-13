@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 顶部 -->
+  <view class="page-header">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <text class="page-title">🎮 游戏中心</text>
+  </view>
+
+  <!-- 游戏选择 -->
+  <view class="games-grid">
+    <view class="game-card {{currentGame === 'snake' ? 'active' : ''}}" bindtap="selectGame" data-game="snake">
+      <text class="game-icon">🐍</text>
+      <text class="game-name">贪吃蛇</text>
+      <text class="game-desc">经典益智小游戏</text>
+    </view>
+    <view class="game-card {{currentGame === 'tetris' ? 'active' : ''}}" bindtap="selectGame" data-game="tetris">
+      <text class="game-icon">🧱</text>
+      <text class="game-name">俄罗斯方块</text>
+      <text class="game-desc">经典益智小游戏</text>
+    </view>
+    <view class="game-card {{currentGame === 'pacman' ? 'active' : ''}}" bindtap="selectGame" data-game="pacman">
+      <text class="game-icon">🟡</text>
+      <text class="game-name">吃豆人</text>
+      <text class="game-desc">经典街机小游戏</text>
+    </view>
+  </view>
+
+  <!-- 游戏区域 -->
+  <block wx:if="{{currentGame}}">
+    <view class="game-area">
+      <!-- 游戏信息栏 -->
+      <view class="game-header">
+        <text class="game-title">{{gameTitles[currentGame]}}</text>
+        <view class="game-stats">
+          <text class="stat">得分: {{score}}</text>
+          <text class="stat high">最高: {{highScore}}</text>
+        </view>
+      </view>
+
+      <!-- 控制按钮 -->
+      <view class="game-controls">
+        <view class="ctrl-btn start {{isPlaying ? 'disabled' : ''}}" bindtap="startGame">
+          {{isGameOver ? '重新开始' : '开始游戏'}}
+        </view>
+        <view class="ctrl-btn pause {{!isPlaying ? 'disabled' : ''}}" bindtap="pauseGame">
+          {{isPaused ? '继续' : '暂停'}}
+        </view>
+      </view>
+
+      <!-- Canvas -->
+      <view class="canvas-wrapper">
+        <canvas type="2d" id="gameCanvas" class="game-canvas"
+          style="width:{{canvasW}}px;height:{{canvasH}}px;"></canvas>
+        <view wx:if="{{isGameOver}}" class="game-over-overlay">
+          <text class="over-title">游戏结束!</text>
+          <text class="over-score">得分: {{score}}</text>
+          <view class="ctrl-btn start" bindtap="startGame">再来一局</view>
+        </view>
+      </view>
+
+      <!-- 方向键 -->
+      <view class="dpad">
+        <view class="dpad-row">
+          <view class="dpad-btn" bindtap="changeDir" data-dir="up">▲</view>
+        </view>
+        <view class="dpad-row">
+          <view class="dpad-btn" bindtap="changeDir" data-dir="left">◀</view>
+          <view class="dpad-btn center" bindtap="changeDir" data-dir="down">▼</view>
+          <view class="dpad-btn" bindtap="changeDir" data-dir="right">▶</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 排行榜 -->
+    <view class="leaderboard-panel">
+      <view class="lb-header">
+        <text class="lb-title">🏆 排行榜</text>
+        <view class="lb-refresh" bindtap="fetchLeaderboard">刷新</view>
+      </view>
+      <view class="lb-tabs">
+        <view class="lb-tab {{leaderboardGame === 'snake' ? 'active' : ''}}"
+          bindtap="switchLbTab" data-game="snake">🐍 贪吃蛇</view>
+        <view class="lb-tab {{leaderboardGame === 'tetris' ? 'active' : ''}}"
+          bindtap="switchLbTab" data-game="tetris">🧱 方块</view>
+        <view class="lb-tab {{leaderboardGame === 'pacman' ? 'active' : ''}}"
+          bindtap="switchLbTab" data-game="pacman">🟡 吃豆人</view>
+      </view>
+      <view class="lb-list">
+        <view wx:if="{{loadingLb}}" class="lb-empty">加载中...</view>
+        <view wx:elif="{{leaderboard.length === 0}}" class="lb-empty">暂无数据</view>
+        <block wx:else>
+          <view wx:for="{{leaderboard}}" wx:key="id"
+            class="lb-item {{item.userId == currentUserId ? 'current' : ''}}">
+            <text class="lb-rank">{{index + 1}}</text>
+            <text class="lb-name">{{item.username}}</text>
+            <text class="lb-score">{{item.score}}分</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </block>
+</view>

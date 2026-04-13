@@ -1,0 +1,27 @@
+{
+  "name": "chatroom-frontend",
+  "version": "1.0.0",
+  "description": "Chatroom Frontend",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@emoji-mart/data": "^1.2.1",
+    "axios": "^1.4.0",
+    "element-plus": "^2.3.8",
+    "emoji-mart-vue-fast": "^15.0.5",
+    "pinia": "^2.1.4",
+    "sockjs-client": "^1.6.1",
+    "stompjs": "^2.3.3",
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.2.3",
+    "sass": "^1.63.6",
+    "vite": "^4.4.5"
+  }
+}

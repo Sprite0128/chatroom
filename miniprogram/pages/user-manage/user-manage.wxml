@@ -1,0 +1,122 @@
+<wxs src="../../utils/helper.wxs" module="h" />
+<view class="container">
+  <!-- 顶部 -->
+  <view class="page-header">
+    <view class="back-btn" bindtap="goBack">← 返回</view>
+    <view class="title-section">
+      <text class="page-title">用户管理</text>
+      <text class="page-subtitle">管理系统用户和权限</text>
+    </view>
+    <view class="header-stats">
+      <view class="stat-card">
+        <text class="stat-val">{{users.length}}</text>
+        <text class="stat-label">总用户</text>
+      </view>
+      <view class="stat-card active">
+        <text class="stat-val">{{activeCount}}</text>
+        <text class="stat-label">活跃</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="toolbar">
+    <input class="search-input" placeholder="搜索用户名、昵称..."
+      value="{{keyword}}" bindinput="onSearch" />
+    <view class="tab-group">
+      <view class="tab {{tab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+      <view class="tab {{tab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+        待审核{{pendingCount > 0 ? '(' + pendingCount + ')' : ''}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-grid">
+    <view wx:if="{{loading}}" class="empty-state">加载中...</view>
+    <view wx:elif="{{filteredUsers.length === 0}}" class="empty-state">暂无用户数据</view>
+    <block wx:else>
+      <view wx:for="{{filteredUsers}}" wx:key="id" class="user-card">
+        <view class="card-header">
+          <view class="user-avatar {{item.role === 'ADMIN' ? 'admin-avatar' : ''}}">
+            {{h.initial(item.nickname, item.username)}}
+            <view class="status-dot {{item.status === 1 ? 'online' : 'offline'}}"></view>
+          </view>
+          <view class="user-basic">
+            <view class="user-name-row">
+              <text class="username">{{item.username}}</text>
+              <text class="role-badge {{item.role === 'ADMIN' ? 'admin' : 'user'}}">
+                {{item.role === 'ADMIN' ? '👑 管理员' : '用户'}}
+              </text>
+            </view>
+            <text class="user-nickname">{{item.nickname || '未设置昵称'}}</text>
+          </view>
+        </view>
+
+        <view class="card-body">
+          <view class="info-row">
+            <text class="info-icon">📧</text>
+            <text class="info-text">{{item.email || '未设置邮箱'}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon">🆔</text>
+            <text class="info-text">ID: {{item.id}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-icon {{item.status === 0 ? 'pending' : item.status === 1 ? 'active' : 'disabled'}}">
+              {{item.status === 0 ? '⏳' : item.status === 1 ? '✅' : '🚫'}}
+            </text>
+            <text class="info-text status-text {{item.status === 0 ? 'pending' : item.status === 1 ? 'active' : 'disabled'}}">
+              {{item.status === 0 ? '待审核' : item.status === 1 ? '正常' : '已禁用'}}
+            </text>
+          </view>
+        </view>
+
+        <view class="card-footer">
+          <block wx:if="{{item.status === 0}}">
+            <view class="action-btn approve" bindtap="approveUser" data-id="{{item.id}}">通过</view>
+            <view class="action-btn reject" bindtap="rejectUser" data-id="{{item.id}}">拒绝</view>
+          </block>
+          <block wx:else>
+            <view class="action-btn edit" bindtap="openEdit" data-index="{{index}}">编辑</view>
+            <view class="action-btn {{item.status === 1 ? 'disable' : 'enable'}}"
+              bindtap="toggleStatus" data-id="{{item.id}}" data-status="{{item.status}}">
+              {{item.status === 1 ? '禁用' : '启用'}}
+            </view>
+            <view class="action-btn delete" bindtap="confirmDelete" data-id="{{item.id}}" data-username="{{item.username}}">删除</view>
+          </block>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal-mask" bindtap="closeEdit">
+    <view class="modal-content" catchtap="">
+      <text class="modal-title">编辑用户</text>
+      <view class="form-item">
+        <text class="label">用户名</text>
+        <input class="input disabled" value="{{editForm.username}}" disabled />
+      </view>
+      <view class="form-item">
+        <text class="label">昵称</text>
+        <input class="input" value="{{editForm.nickname}}" bindinput="onEditInput" data-field="nickname" placeholder="请输入昵称" />
+      </view>
+      <view class="form-item">
+        <text class="label">邮箱</text>
+        <input class="input" value="{{editForm.email}}" bindinput="onEditInput" data-field="email" placeholder="请输入邮箱" />
+      </view>
+      <view class="form-item">
+        <text class="label">角色</text>
+        <view class="role-picker">
+          <view class="role-opt {{editForm.role === 'USER' ? 'active' : ''}}" bindtap="setRole" data-role="USER">用户</view>
+          <view class="role-opt {{editForm.role === 'ADMIN' ? 'active' : ''}}" bindtap="setRole" data-role="ADMIN">管理员</view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="closeEdit">取消</view>
+        <view class="modal-btn confirm" bindtap="submitEdit">保存</view>
+      </view>
+    </view>
+  </view>
+</view>
